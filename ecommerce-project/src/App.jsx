@@ -1,3 +1,5 @@
+import {useState} from 'react'; 
+import  axios from 'axios';
 import {Routes,Route} from 'react-router';
 import HomePage from './pages/HomePage.jsx';
 import CheckoutPage from './pages/CheckoutPage.jsx';
@@ -5,13 +7,31 @@ import OrdersPage from './pages/OrdersPage.jsx';
 import './App.css'
 
 function App() {
+  const [cart,setCart] = useState([]);
+
+  useState(()=>{
+       async function getCartProducts(){
+      try{
+        const response= await axios.get('/api/cart-items');
+        console.log(response.data);
+        setCart(response.data);
+
+      }catch(error){
+        console.log('Failed to fetch cart:', error.message);
+      }
+    }
+
+    getCartProducts();
+
+  },[]);
   
 
   return (
+   
   
     <Routes>
-      <Route index element={<HomePage />} />
-      <Route path="checkout" element={<CheckoutPage />} />
+      <Route index element={<HomePage cart={cart} />} />
+      <Route path="checkout" element={<CheckoutPage cart={cart} />} />
       <Route path="orders" element={<OrdersPage />} />
     </Routes>
    

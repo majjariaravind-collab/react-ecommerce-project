@@ -4,9 +4,9 @@ import Header from '../components/Header.jsx';
 
 import './HomePage.css';
 
-function HomePage (){
+function HomePage ({ cart }){
   const  [products,setProducts]=useState([]);
-  const  [cart,setCart]=useState([]);
+  
 
   useEffect (()=>{
     async function getProducts(){
@@ -21,21 +21,12 @@ function HomePage (){
       }
     }
 
-    async function getCartProducts(){
-      try{
-        const response= await axios.get('http://localhost:3000/api/cart-items');
-        console.log(response.data);
-        setCart(response.data);
-
-      }catch(error){
-        console.log('Failed to fetch cart:', error.message);
-      }
-    }
+ 
 
 
 
     getProducts();
-    getCartProducts();
+    
 
   },[]);
 
