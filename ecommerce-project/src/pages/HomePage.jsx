@@ -6,6 +6,7 @@ import './HomePage.css';
 
 function HomePage (){
   const  [products,setProducts]=useState([]);
+  const  [cart,setCart]=useState([]);
 
   useEffect (()=>{
     async function getProducts(){
@@ -15,11 +16,26 @@ function HomePage (){
         setProducts(response.data);
 
       }catch(error){
-        console.log("you will not get data");
+        console.log('Failed to fetch products:', error.message);
 
       }
     }
+
+    async function getCartProducts(){
+      try{
+        const response= await axios.get('http://localhost:3000/api/cart-items');
+        console.log(response.data);
+        setCart(response.data);
+
+      }catch(error){
+        console.log('Failed to fetch cart:', error.message);
+      }
+    }
+
+
+
     getProducts();
+    getCartProducts();
 
   },[]);
 
@@ -29,7 +45,7 @@ function HomePage (){
     <> 
      <title>Ecommerce- project</title>
      
-     <Header />
+     <Header cart={cart} />
     <div className="home-page">
       <div className="products-grid">
      
