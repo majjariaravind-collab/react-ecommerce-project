@@ -11,7 +11,7 @@ function HomePage (){
   useEffect (()=>{
     async function getProducts(){
       try{
-        const response= await axios.get('http://localhost:3000/api/products');
+        const response= await axios.get('/api/products');
         console.log(response.data);
         setProducts(response.data);
 
