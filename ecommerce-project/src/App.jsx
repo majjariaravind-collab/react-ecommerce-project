@@ -12,7 +12,7 @@ function App() {
   useState(()=>{
        async function getCartProducts(){
       try{
-        const response= await axios.get('/api/cart-items');
+        const response= await axios.get('/api/cart-items?expand=product');
         console.log(response.data);
         setCart(response.data);
 
