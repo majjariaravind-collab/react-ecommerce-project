@@ -1,7 +1,22 @@
-
+import axios from 'axios';
+import { useNavigate } from 'react-router';
 import formatMoney from "../../utils/money";
 
-function PaymentSummary({paymentSummary}){
+
+function PaymentSummary({paymentSummary,loadCart }){
+   const navigate = useNavigate();
+  async function createOrder(){
+    try{
+      const response = await axios.post('/api/orders');
+      console.log('Order created:', response.data);
+      await loadCart();
+       navigate('/orders');
+
+    } catch(error){
+      console.log('Failed to create order:', error.message);
+
+    }
+  }
   return(
      <div className="payment-summary">
             <div className="payment-summary-title">
@@ -34,7 +49,7 @@ function PaymentSummary({paymentSummary}){
               <div className="payment-summary-money">{formatMoney(paymentSummary?.totalCostCents)}</div>
             </div>
 
-            <button className="place-order-button button-primary">
+            <button  type="button" className="place-order-button button-primary" onClick={createOrder } >
               Place your order
             </button>
           </div>
